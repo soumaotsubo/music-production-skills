@@ -5,7 +5,7 @@
 | Skill | すること |
 |---|---|
 | [session-folders](.agents/skills/session-folders/SKILL.md) | Dolby Atmos（ADM）と Stereo の制作 Folder を作成または整理し、WaveLab での Stereo Mastering の手順を案内する |
-| [file-naming](.agents/skills/file-naming/SKILL.md) | Project、Demo、2mix、Master の名前を規則に合わせる |
+| [file-naming](.agents/skills/file-naming/SKILL.md) | Project、Demo、Pre-Master、Master の名前を規則に合わせる |
 | [stem-sorting](.agents/skills/stem-sorting/SKILL.md) | Stem や Multitrack の名前を統一し、種類別の Folder に分ける |
 
 ## セットアップ

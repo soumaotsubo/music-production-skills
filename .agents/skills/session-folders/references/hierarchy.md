@@ -18,7 +18,7 @@ EP・Album の制作 Folder で、Dolby Atmos（ADM）と Stereo に共通する
 Artist - Album/
 ├── _Archive/                    もう使わないが、とっておくもの
 ├── 00 Received/                 受け取ったもの。編集しない
-│   ├── 2mix/                    Stereo の 2mix
+│   ├── Stereo MIX/              Stereo の Mix
 │   ├── ADM MIX/                 Atmos の Mix（ADM BWF）
 │   └── Reference/               参考音源、確認用の Binaural
 ├── 01 SongA 120bpm AT-MST/      1 曲だけの作業
@@ -43,7 +43,7 @@ zsh -e <<'EOF'
 cd "/path/to/Sessions"          # 制作 Folder を作る場所
 mkdir "Artist - Album"          # 既にあればここで止まる
 cd "Artist - Album"
-mkdir -p "00 Received/"{"2mix","ADM MIX","Reference"}
+mkdir -p "00 Received/"{"Stereo MIX","ADM MIX","Reference"}
 mkdir "01 SongA 120bpm AT-MST" "02 SongB 095bpm AT-MST"
 mkdir "Album AT-MST" "Album ST-MST"
 mkdir -p Pre-Master/{ADM,Stereo} Master/{ADM,BIN,Stereo}
@@ -67,7 +67,7 @@ EOF
 
 ## 置き場所の決め方
 
-上から順に当てはめ、最初に合った場所に置きます。Mix から担当する曲の 2mix、Demo、Multitrack は、曲 Folder の `2mix`、`Demo`、`Individual` に置きます。
+上から順に当てはめ、最初に合った場所に置きます。Mix から担当する曲の Demo と Multitrack は、曲 Folder の `Demo` と `Individual` に置きます。
 
 1. ほかの人から届いたまま手を加えていない → `00 Received`
 2. 納品や配信に出せる → `Master`
@@ -80,7 +80,7 @@ EOF
 
 ## `Pre-Master` の扱い
 
-工程の間で受け渡す Audio File を Pre-Master と呼びます。`Pre-Master` に 1 つだけ置き、Project へコピーせずに参照します。こうすると、同じ File が Project ごとに増えず、どれが最新かを 1 か所で確かめられます。受け取った File も同じで、`00 Received` を直接参照します。
+工程の間で受け渡す、Mastering 前の Audio File を Pre-Master と呼びます。Mix を書き出した File も、曲ごとの処理が済んだ File も Pre-Master です。`Pre-Master` に 1 つだけ置き、Project へコピーせずに参照します。こうすると、同じ File が Project ごとに増えず、どれが最新かを 1 か所で確かめられます。受け取った File も同じで、`00 Received` を直接参照します。
 
 - **読み込み時のコピー:** アプリの設定によっては、読み込みや保存のときに Audio File が Project の `Media` や `audio` へコピーされます。最初の 1 曲を読み込んだら、Project の中に同じ File のコピーが増えていないか確かめます。
 - **上書きしない:** 複数の Project が同じ File を参照します。直した版は日付と連番を進めて書き出し、参照先を切り替えます。
@@ -100,7 +100,7 @@ EOF
 
 | 案件 | 変え方 |
 |---|---|
-| Mix から担当する | 曲 Folder を `01 SongA 120bpm ST-MIX` や `AT-MIX` にする。Stereo では中に `2mix`、`Demo`、`Individual`、`Archive` を置く。ほかに受け取ったものがなければ `00 Received` を省く |
+| Mix から担当する | 曲 Folder を `01 SongA 120bpm ST-MIX` や `AT-MIX` にする。Stereo では中に `Demo`、`Individual`、`Archive` を置き、Mix を書き出した File は `Pre-Master/Stereo` に置く。ほかに受け取ったものがなければ `00 Received` を省く |
 | 同じ曲に Stereo と Atmos の両方の作業がある | `01 SongA 120bpm ST-MIX` と `01 SongA 120bpm AT-MIX` を並べる |
 | Single 1 曲 | 親 Folder は作らない。曲 Folder と、完成品の `Artist SongA Master` を並べる |
 | Compilation | 曲 Folder に `01 ArtistA SongA 120bpm AT-MST` と Artist 名を入れる |

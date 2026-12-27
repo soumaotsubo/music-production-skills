@@ -33,7 +33,7 @@ Track や Stem の改名は対象外とし、`stem-sorting` が使えればそ�
 2. 扱う形式の資料の「階層」に当てはめ、作る Folder を Tree で示す。両方を扱うなら、`hierarchy.md` の「Atmos と Stereo を一緒に扱う形」を使う。同名の Folder があれば作らずに知らせる。
 3. 同じ資料のコマンドを案件に合わせて直し、`mkdir` で作る。担当する工程で使う Folder だけを作り、空のまま残りそうな Folder は作らない。`_Archive` だけは、空でも必ず作る。
 4. Atmos を扱うなら、全曲で揃える Frame Rate（fps）と Bed 構成をユーザーに決めてもらう。揃っていないと、全曲をまとめる工程で WaveLab を使えない。受け取った ADM があれば、下の `S beds` で Bed 構成を調べて伝える。
-5. Project File の保存先を工程ごとに伝える。次の工程に渡す File は `Pre-Master`（Mix から担当する曲の 2mix は、曲 Folder の `2mix`）に置き、読み込むときは Project へコピーせずにそこを参照するよう伝える。曲 Folder の中の `audio` や `History` は DAW が作るので、用意しない。
+5. Project File の保存先を工程ごとに伝える。次の工程に渡す File は `Pre-Master` に置き、読み込むときは Project へコピーせずにそこを参照するよう伝える。曲 Folder の中の `audio` や `History` は DAW が作るので、用意しない。
 
 ## スクリプト
 
@@ -51,7 +51,7 @@ WaveLab の Atmos モードは、全曲の fps と Bed 構成が同じときに�
 
 [references/stereo.md](references/stereo.md) の手順を、ユーザーの進み具合に合わせて案内する。WaveLab の操作はユーザーが行う。
 
-1. 渡す 2mix を曲順の表にし、日付と連番が最も新しいものを採用版の候補として示す。採用版はユーザーに確認する。
+1. `Pre-Master/Stereo` の File を曲順の表にし、日付と連番が最も新しいものを採用版の候補として示す。採用版はユーザーに確認する。
 2. Album 全体を 1 つの 48-32 にする工程は Realtime Render、2 つ目の Montage から完成品を作る工程は Offline Render で行うよう伝える。
 3. 納品する Rate と DDP の要否を聞き、必要な分だけ `Master/Stereo` に Folder を作る。
 4. Render が済んだら、曲数、File 名、`afinfo` で読んだ Sample Rate と Bit Depth が Folder の Rate と合っているかを確かめる。音切れと曲の境目は、ユーザーに聴いて確かめてもらう。

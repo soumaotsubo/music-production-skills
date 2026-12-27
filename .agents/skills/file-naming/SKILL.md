@@ -1,6 +1,6 @@
 ---
 name: file-naming
-description: 音楽制作の Project Folder、Demo、2mix、Pre-Master、Master などの完成品の名前を、命名規則に沿って付ける、または直す案を作る。「このフォルダー名を規則に合わせて」「命名規則に沿ってリネームして」「2mix の名前を付けて」「マスターのファイル名を直して」「この名前で合ってる？」「プロジェクト名を統一して」「この Folder 名を規則に合わせて」「Master の File 名を直して」と頼まれたときに使う。
+description: 音楽制作の Project Folder、Demo、Pre-Master、Master などの完成品の名前を、命名規則に沿って付ける、または直す案を作る。「このフォルダー名を規則に合わせて」「命名規則に沿ってリネームして」「Pre-Master の名前を付けて」「マスターのファイル名を直して」「この名前で合ってる？」「プロジェクト名を統一して」「この Folder 名を規則に合わせて」「Master の File 名を直して」と頼まれたときに使う。
 ---
 
 # 制作データの名前の付け方
@@ -36,6 +36,7 @@ description: 音楽制作の Project Folder、Demo、2mix、Pre-Master、Master 
 | `(YYMMDD)` の付いた Project 名 | 日付を消し、`vNN` にする |
 | `01 - Artist` | `01 Artist` |
 | `(Mastered)` | `Mastered` |
+| `2mix`、`2MIX`、`2mix-AD` | `pre-master`、`pre-master-AD`。Artist 名と BPM は、親 Folder の中では省く |
 
 Artist 名と曲名の間にある 60〜200 の数字は、`087` のように 0 で始まるものも含めて BPM とみなす。範囲外の数字や、案件名と曲名に含まれる数字（`ProjectName 2027`、`SongTitle 2.0`）は残す。BPM か名前の一部か迷うものは「要確認」に挙げる。
 
