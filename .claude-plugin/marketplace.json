@@ -1,0 +1,14 @@
+{
+  "name": "music-production-skills",
+  "description": "音楽制作の File と Folder を整える Skill 集",
+  "owner": {
+    "name": "Souma Otsubo"
+  },
+  "plugins": [
+    {
+      "name": "music-production-skills",
+      "source": "./",
+      "description": "音楽制作の File と Folder を整える Skill 集。Dolby Atmos（ADM）を含む制作 Folder の作成と整理、名前の統一、Stem の分類を行う。"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "music-production-skills",
+  "description": "音楽制作の File と Folder を整える Skill 集。Dolby Atmos（ADM）を含む制作 Folder の作成と整理、名前の統一、Stem の分類を行う。",
+  "version": "0.1.0",
+  "author": {
+    "name": "Souma Otsubo",
+    "url": "https://github.com/soumaotsubo"
+  },
+  "homepage": "https://github.com/soumaotsubo/music-production-skills",
+  "repository": "https://github.com/soumaotsubo/music-production-skills",
+  "license": "MIT",
+  "keywords": ["music", "daw", "dolby-atmos", "adm", "mastering", "stems"],
+  "skills": "./.agents/skills/"
+}
