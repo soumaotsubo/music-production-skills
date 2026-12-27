@@ -1,13 +1,19 @@
 ---
-name: adm-session-folders
-description: Dolby Atmos（ADM）を含む EP・Album の制作 Folder について、着手前の Template Folder を作る、または既存 Folder の階層を整理する。ADM と Stereo、曲ごとの工程と全曲をまとめる工程、Pre-Master と完成品を分けて置き場所を決め、Project の参照切れに備えて移動する。「EP のフォルダーを作って」「アルバムのテンプレートを作って」「ADM のフォルダーを整理して」「マスタリングのフォルダーを整理して」「Atmos とステレオが混ざっているのを直して」「セッションの階層を見やすくして」「ADM の Folder を整理して」「Album の Template を作って」と頼まれたときに使う。
+name: session-folders
+description: Dolby Atmos（ADM）や Stereo の EP・Album の制作 Folder について、着手前の Template Folder を作る、または既存 Folder の階層を整理する。WaveLab で全曲をまとめる Stereo Mastering の手順も案内する。Atmos と Stereo、曲ごとの工程と全曲をまとめる工程、Pre-Master と完成品を分けて置き場所を決め、Project の参照切れに備えて移動する。「EP のフォルダーを作って」「アルバムのテンプレートを作って」「ADM のフォルダーを整理して」「マスタリングのフォルダーを整理して」「Atmos とステレオが混ざっているのを直して」「セッションの階層を見やすくして」「ADM の Folder を整理して」「Album の Template を作って」「ステレオマスターの手順を教えて」「ステレオのアルバムのフォルダーを作って」「DDP と 48-24 を書き出したい」「Gapless のマスターを作りたい」と頼まれたときに使う。
 ---
 
-# ADM の制作 Folder の作成と整理
+# 制作 Folder の作成と整理
 
-Dolby Atmos の ADM と、同じ作品の Stereo を一緒に扱う制作 Folder を対象にする。Stereo だけの作品にも使える。
+EP・Album の制作 Folder を対象にする。Dolby Atmos（ADM）だけ、Stereo だけ、両方を一緒に扱う作品のどれにも使える。
 
-階層の意味、置き場所の判断、起こりうる事象は [references/hierarchy.md](references/hierarchy.md) にある。新しく作るときも整理するときも、先に読む。
+新しく作るときも整理するときも、先に共通の資料と、扱う形式の資料を読む。
+
+| 資料 | 内容 | 読むとき |
+|---|---|---|
+| [references/hierarchy.md](references/hierarchy.md) | 置き場所の判断、名前、`Pre-Master` と `_Archive`、起こりうる事象、両方を一緒に扱う形 | 必ず |
+| [references/adm.md](references/adm.md) | Atmos の階層、Audio の流れ、アプリの選び方 | Atmos を扱う |
+| [references/stereo.md](references/stereo.md) | Stereo の階層、Audio の流れ、WaveLab での Mastering の手順 | Stereo を扱う |
 
 Track や Stem の改名は対象外とし、`stem-sorting` が使えればそれに任せる。macOS でだけ使える。
 
@@ -24,24 +30,10 @@ Track や Stem の改名は対象外とし、`stem-sorting` が使えればそ�
 ## 新しく作る
 
 1. Artist 名、作品名、曲順と曲名、扱う形式（Stereo、Atmos）、担当する工程を依頼文から読み取る。分からないものがあれば、まとめて一度だけ聞く。BPM は聞かず、依頼文になければ名前から省く。
-2. 作る Folder を Tree で示す。同名の Folder があれば作らずに知らせる。
-3. `mkdir` で作る。担当する工程で使う Folder だけを作り、空のまま残りそうな Folder は作らない。`_Archive` だけは、空でも必ず作る。
-
-```bash
-zsh -e <<'EOF'
-cd "/path/to/Sessions"          # 制作 Folder を作る場所
-mkdir "Artist - Album"          # 既にあればここで止まる
-cd "Artist - Album"
-mkdir -p "00 Received/"{"2mix","ADM MIX","Reference"}
-mkdir "01 SongA 120bpm AT-MST" "02 SongB 095bpm AT-MST"
-mkdir "Album AT-MST" "Album ST-MST"
-mkdir -p Pre-Master/{ADM,Stereo} Master/{ADM,BIN,Stereo}
-mkdir "_Archive"
-EOF
-```
-
-4. Atmos を扱うなら、全曲で揃える fps と Bed 構成をユーザーに決めてもらう。揃っていないと、全曲をまとめる工程で WaveLab を使えない。受け取った ADM があれば、下の `S beds` で Bed 構成を調べて伝える。
-5. Project File の保存先を工程ごとに伝える。次の工程に渡す File は `Pre-Master` に置き、読み込むときは Project へコピーせずにそこを参照するよう伝える。曲 Folder の中の `audio` や `History` は DAW が作るので、用意しない。
+2. 扱う形式の資料の「階層」に当てはめ、作る Folder を Tree で示す。両方を扱うなら、`hierarchy.md` の「Atmos と Stereo を一緒に扱う形」を使う。同名の Folder があれば作らずに知らせる。
+3. 同じ資料のコマンドを案件に合わせて直し、`mkdir` で作る。担当する工程で使う Folder だけを作り、空のまま残りそうな Folder は作らない。`_Archive` だけは、空でも必ず作る。
+4. Atmos を扱うなら、全曲で揃える Frame Rate（fps）と Bed 構成をユーザーに決めてもらう。揃っていないと、全曲をまとめる工程で WaveLab を使えない。受け取った ADM があれば、下の `S beds` で Bed 構成を調べて伝える。
+5. Project File の保存先を工程ごとに伝える。次の工程に渡す File は `Pre-Master`（Mix から担当する曲の 2mix は、曲 Folder の `2mix`）に置き、読み込むときは Project へコピーせずにそこを参照するよう伝える。曲 Folder の中の `audio` や `History` は DAW が作るので、用意しない。
 
 ## スクリプト
 
@@ -54,6 +46,15 @@ WaveLab の Atmos モードは、全曲の fps と Bed 構成が同じときに�
 1. `S beds <ADM の Pre-Master がある Folder>` で Bed 構成を比べる。`00 Received` を直接参照する曲があれば、その Folder も調べて合わせて比べる。fps はスクリプトで判定できないので、アプリで確認してもらう。
 2. fps と Bed 構成が全曲で同じなら、どちらも使える。優先するアプリの設定があればそれを、なければ両方を示して選んでもらう。
 3. 揃っていなければ、どの曲の何が違うかを示す。WaveLab を使いたいなら、曲ごとの工程で書き出し直して揃えられるかを聞く。揃えられなければ Album Assembler を提案する。
+
+## Stereo の全曲を WaveLab でまとめる
+
+[references/stereo.md](references/stereo.md) の手順を、ユーザーの進み具合に合わせて案内する。WaveLab の操作はユーザーが行う。
+
+1. 渡す 2mix を曲順の表にし、日付と連番が最も新しいものを採用版の候補として示す。採用版はユーザーに確認する。
+2. Album 全体を 1 つの 48-32 にする工程は Realtime Render、2 つ目の Montage から完成品を作る工程は Offline Render で行うよう伝える。
+3. 納品する Rate と DDP の要否を聞き、必要な分だけ `Master/Stereo` に Folder を作る。
+4. Render が済んだら、曲数、File 名、`afinfo` で読んだ Sample Rate と Bit Depth が Folder の Rate と合っているかを確かめる。音切れと曲の境目は、ユーザーに聴いて確かめてもらう。
 
 ## 既存の Folder を整理する
 

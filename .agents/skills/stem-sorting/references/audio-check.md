@@ -14,7 +14,7 @@
 |---|---|
 | Bass、Kick | 20〜250Hz |
 | Vocal | 250〜4000Hz |
-| Hi-Hat、Overhead | 4000Hz 以上 |
+| HiHat、Overheads | 4000Hz 以上 |
 
 ## 調べ方
 

@@ -4,7 +4,7 @@
 
 | Skill | すること |
 |---|---|
-| [adm-session-folders](.agents/skills/adm-session-folders/SKILL.md) | Dolby Atmos の ADM と Stereo を扱う制作 Folder を作成または整理する |
+| [session-folders](.agents/skills/session-folders/SKILL.md) | Dolby Atmos（ADM）と Stereo の制作 Folder を作成または整理し、WaveLab での Stereo Mastering の手順を案内する |
 | [file-naming](.agents/skills/file-naming/SKILL.md) | Project、Demo、2mix、Master の名前を規則に合わせる |
 | [stem-sorting](.agents/skills/stem-sorting/SKILL.md) | Stem や Multitrack の名前を統一し、種類別の Folder に分ける |
 
@@ -38,7 +38,7 @@ npx skills add soumaotsubo/music-production-skills -g
 1 つだけインストールするときは `-s` に Skill の名前を指定します。
 
 ```bash
-npx skills add soumaotsubo/music-production-skills -g -s adm-session-folders
+npx skills add soumaotsubo/music-production-skills -g -s session-folders
 ```
 
 ### 任意の設定
@@ -73,22 +73,25 @@ Skill のスクリプトは Audio の内容を外部へ送信しません。
 
 - 「Artist の Album、5 曲、Atmos と Stereo で EP の Folder を作って」
 - 「この Mastering の Folder を整理して」
+- 「Stereo の Album を Mastering する手順を教えて」
 - 「この Folder 名を規則に合わせて」
 - 「受け取った Multitrack を種類別に分けて」
 
 File を移動する前に、次の 2 つを済ませてください。
 
 - 大切な制作データの Backup を取る
-- `adm-session-folders` で整理するときは、DAW と Mastering のアプリをすべて閉じる
+- `session-folders` で整理するときは、DAW と Mastering のアプリをすべて閉じる
 
 ## 仕組み
 
 File を移動する前に、移動前と移動後の対応表を提示して了承を得ます。移動に失敗すると自動で元の状態に戻り、完了後も元に戻せます。Audio File の内容は変更しません。
 
-- [制作 Folder の階層](.agents/skills/adm-session-folders/references/hierarchy.md)
+- [制作 Folder の共通の決まり](.agents/skills/session-folders/references/hierarchy.md)
+- [Dolby Atmos（ADM）の階層と手順](.agents/skills/session-folders/references/adm.md)
+- [Stereo の階層と手順](.agents/skills/session-folders/references/stereo.md)
 - [命名規則](.agents/skills/file-naming/references/naming-rules.md)
 
-### adm-session-folders が対応する形式
+### session-folders が対応する形式
 
 | 形式 | アプリ | 参照する Audio の調査 | 移動後のパスの書き換え |
 |---|---|---|---|
@@ -102,7 +105,7 @@ File を移動する前に、移動前と移動後の対応表を提示して了
 
 - Project File の解析は各社の公開仕様に基づいていないので、アプリの更新で読み取れなくなることがあります。
 - ADM の fps は判定できません。
-- `adm-session-folders` は別のディスクへの移動に対応していません。
+- `session-folders` は別のディスクへの移動に対応していません。
 - `stem-sorting` は名前から種類を判断します。最終的には聴いて確認してください。
 
 ### 免責
