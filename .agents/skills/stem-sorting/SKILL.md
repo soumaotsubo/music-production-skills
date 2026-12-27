@@ -16,7 +16,7 @@ FX/        Effect
 IN/        そのほかの楽器
 ```
 
-`AGENTS.md` や `CLAUDE.md` など、ユーザーの指示 File に別の分け方や名前の規則があれば、そちらを優先する。Project や 2mix、Master の名前は対象外とし、`file-naming` が使えればそれに任せる。
+`AGENTS.md` や `CLAUDE.md` など、ユーザーの指示 File に別の分け方や名前の規則があれば、そちらを優先する。Project や Pre-Master、Master の名前は対象外とし、`file-naming` が使えればそれに任せる。
 
 ## 名前の形
 
