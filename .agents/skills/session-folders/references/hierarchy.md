@@ -1,9 +1,18 @@
-# ADM の制作 Folder の階層
+# 制作 Folder の階層
 
-Dolby Atmos の ADM と Stereo を一緒に扱う、EP・Album の制作 Folder の解説です。
+EP・Album の制作 Folder で、Dolby Atmos（ADM）と Stereo に共通する決まりの解説です。形式ごとの階層と手順は、次の資料にあります。
+
+| 扱う形式 | 資料 |
+|---|---|
+| Dolby Atmos（ADM） | [adm.md](adm.md) |
+| Stereo | [stereo.md](stereo.md) |
+| 両方 | 両方の資料と、下の「Atmos と Stereo を一緒に扱う形」 |
+
 曲名は `SongA`、`SongB`、作品名は `Album`、Artist 名は `Artist` で表します。
 
-## 基本形
+## Atmos と Stereo を一緒に扱う形
+
+1 つの親 Folder に両方の工程を並べ、`Pre-Master` と `Master` の中を形式で分けます。
 
 ```
 Artist - Album/
@@ -17,7 +26,7 @@ Artist - Album/
 ├── Album AT-MST/                全曲をまとめる作業（Atmos）
 │   └── Album AT-MST.mon         WaveLab の場合。Album Assembler なら .da3
 ├── Album ST-MST/                全曲をまとめる作業（Stereo）
-│   └── Album ST-MST.song
+│   └── Album ST-MST.song        WaveLab なら .mon
 ├── Pre-Master/                  工程の間で渡す File。各 Project はここを参照する
 │   ├── ADM/                     1 曲ごとの処理が済み、全曲をまとめる前の ADM
 │   └── Stereo/                  ADM と同じ時点の Stereo
@@ -25,6 +34,21 @@ Artist - Album/
     ├── ADM/
     ├── BIN/
     └── Stereo/
+```
+
+Folder を作るコマンドです。
+
+```bash
+zsh -e <<'EOF'
+cd "/path/to/Sessions"          # 制作 Folder を作る場所
+mkdir "Artist - Album"          # 既にあればここで止まる
+cd "Artist - Album"
+mkdir -p "00 Received/"{"2mix","ADM MIX","Reference"}
+mkdir "01 SongA 120bpm AT-MST" "02 SongB 095bpm AT-MST"
+mkdir "Album AT-MST" "Album ST-MST"
+mkdir -p Pre-Master/{ADM,Stereo} Master/{ADM,BIN,Stereo}
+mkdir "_Archive"
+EOF
 ```
 
 ## 名前の付け方
@@ -36,12 +60,14 @@ Artist - Album/
 | 全曲をまとめる Folder | `作品名 工程` | `Album AT-MST` |
 | Pre-Master | `曲順 曲名 pre-master 年月日-連番` | `01 SongA pre-master 270115-01.wav` |
 | 完成品 | `曲順 Artist - 曲名 Mastered Rate 年月日-連番` | `01 Artist - SongA Mastered 48-24 270115-01.wav` |
+| Album 全体の中間 File | `Artist - 作品名 48-32 年月日-連番` | `Artist - Album 48-32 270115-01.wav` |
+| DDP の Folder | `Artist - 作品名 DDP 年月日-連番` | `Artist - Album DDP 270115-01` |
 
-工程は、形式（`ST` は Stereo、`AT` は Dolby Atmos）と作業（`MIX`、`MST`）を組み合わせて書きます。BPM が分からなければ省きます。連番は日付ごとに `01` から始めます。
+工程は、形式（`ST` は Stereo、`AT` は Dolby Atmos）と作業（`MIX`、`MST`）を組み合わせて書きます。BPM が分からなければ省きます。連番は日付ごとに `01` から始めます。Rate は、Sample Rate と Bit Depth を `48-24` のように並べた表記です。
 
 ## 置き場所の決め方
 
-上から順に当てはめ、最初に合った場所に置きます。
+上から順に当てはめ、最初に合った場所に置きます。Mix から担当する曲の 2mix、Demo、Multitrack は、曲 Folder の `2mix`、`Demo`、`Individual` に置きます。
 
 1. ほかの人から届いたまま手を加えていない → `00 Received`
 2. 納品や配信に出せる → `Master`
@@ -57,51 +83,28 @@ Artist - Album/
 工程の間で受け渡す Audio File を Pre-Master と呼びます。`Pre-Master` に 1 つだけ置き、Project へコピーせずに参照します。こうすると、同じ File が Project ごとに増えず、どれが最新かを 1 か所で確かめられます。受け取った File も同じで、`00 Received` を直接参照します。
 
 - **読み込み時のコピー:** アプリの設定によっては、読み込みや保存のときに Audio File が Project の `Media` や `audio` へコピーされます。最初の 1 曲を読み込んだら、Project の中に同じ File のコピーが増えていないか確かめます。
-- **減らせない分:** WaveLab で ADM を開いた曲では、Bed と Object が `audio` に分けて書き出されることがあります。Project が直接使うので、消しません。
 - **上書きしない:** 複数の Project が同じ File を参照します。直した版は日付と連番を進めて書き出し、参照先を切り替えます。
 - **消す前に確かめる:** 古い版を片付けるときは、`refs` でどの Project も使っていないことを確かめます。
 - **持ち出すとき:** Project は Folder の外を参照しているので、曲や工程の Folder だけを移すと開けません。`collect` で集めてから移します。
 
 ## `_Archive` の扱い
 
-もう使わないが、とっておきたいものを 1 か所に集めます。工程ごとに `Archive` を作ると、作業中の Folder に古いものが混ざり、探す場所も増えるためです。先頭の `_` は、制作の本流ではない印です。Finder の名前順では `00 Received` より上に並びます。
+もう使わないが、とっておきたいものを 1 か所に集めます。工程ごとに `Archive` を作ると、作業中の Folder に古いものが混ざり、探す場所も増えるためです。例外は Mix から担当する曲 Folder で、その曲の古い Project や書き出しは、曲 Folder の `Archive` に入れます。先頭の `_` は、制作の本流ではない印です。Finder の名前順では `00 Received` より上に並びます。
 
 - **入れるもの:** 使わなくなった Project、採用しなかった書き出し、旧版の完成品、収録から外れた曲。
 - **中の分け方:** `_Archive/Album AT-MST/` のように、元の Folder 名を残します。
 - **入れないもの:** 受け取った Mix の古い版は `00 Received` に残します。受け取った履歴になり、曲の Project が参照していることもあるためです。
 - **移す前に確かめること:** どの Project も参照していないことを `refs` で確かめます。使用中のものを移すと、参照が切れます。
 
-## 音源の流れ
-
-```
-Atmos     00 Received/ADM MIX → NN SongX AT-MST → Pre-Master/ADM    → Album AT-MST → Master/ADM → Master/BIN
-Stereo    00 Received/2mix    → NN SongX ST-MST → Pre-Master/Stereo → Album ST-MST → Master/Stereo
-```
-
-Atmos は、曲ごとの工程と全曲をまとめる工程でアプリや Project が分かれます。1 つの Project にまとめようとせず、置き場所で区別します。曲ごとの工程が要らない曲は、曲 Folder を作らず、全曲をまとめる Project から `00 Received` を直接参照します。
-
-## 全曲をまとめる工程で使う Atmos のアプリ
-
-| 条件 | アプリ | 置くもの |
-|---|---|---|
-| 全曲の fps と Bed 構成が同じ | WaveLab の Atmos モードか、Dolby Atmos Album Assembler | WaveLab なら `Album AT-MST.mon` と `system.mon/`、Album Assembler なら `Album AT-MST.da3` |
-| どちらかが違い、揃えられない | Dolby Atmos Album Assembler | `Album AT-MST.da3` |
-
-WaveLab は、fps と Bed 構成が同じ曲しか 1 つにまとめられません。曲ごとに Mix の担当者が違うと、受け取る ADM の fps や Bed 構成が揃わないことがあります。制作の最初に全曲の fps と Bed 構成を決めておき、違う曲は曲ごとの工程で揃えます。
-
-どちらを使っても、入力は `Pre-Master/ADM`、完成品は `Master/ADM` で変わりません。途中で乗り換えたら、使わなくなった Project を `_Archive` に移します。
-
 ## 案件に合わせた変え方
 
 | 案件 | 変え方 |
 |---|---|
-| Stereo だけ | `Album AT-MST` を作らない。`Pre-Master` と `Master` の中の `ADM` と `BIN` も作らない |
-| Atmos だけ | `Album ST-MST` を作らない。`Pre-Master` と `Master` の中の `Stereo` も作らない |
-| Mix から担当する | 曲 Folder を `01 SongA 120bpm ST-MIX` にする。受け取ったものがなければ `00 Received` を省く |
+| Mix から担当する | 曲 Folder を `01 SongA 120bpm ST-MIX` や `AT-MIX` にする。Stereo では中に `2mix`、`Demo`、`Individual`、`Archive` を置く。ほかに受け取ったものがなければ `00 Received` を省く |
 | 同じ曲に Stereo と Atmos の両方の作業がある | `01 SongA 120bpm ST-MIX` と `01 SongA 120bpm AT-MIX` を並べる |
 | Single 1 曲 | 親 Folder は作らない。曲 Folder と、完成品の `Artist SongA Master` を並べる |
 | Compilation | 曲 Folder に `01 ArtistA SongA 120bpm AT-MST` と Artist 名を入れる |
-| 複数の Sample Rate で納品する | `Stereo/48-24`、`Stereo/44-16` のように分ける |
+| 複数の Sample Rate で納品する | `Stereo/48-24`、`Stereo/44-16` のように分ける。DDP は `Stereo/DDP` に置く |
 
 ## 起こりうる事象
 
@@ -116,9 +119,6 @@ WaveLab は、fps と Bed 構成が同じ曲しか 1 つにまとめられませ
 | 曲が増える、収録から外れる | 予測 | 増えた曲は Folder を足す。外れた曲は番号を外し、`_Archive` へ移す |
 | 1 曲だけ先行配信する | 予測 | `Master/Single` を作って置き、Album 版と混ぜない |
 | Inst や Vo+1 などの別版が要る | 予測 | 同じ `Pre-Master` と `Master` に置き、File 名の `Mastered` の部分を `Inst` や `Vo+1` に変えて区別する |
-| Atmos から Stereo を作る | 実例 | 書き出した 2.0 は `Pre-Master/Stereo` に置く。以後は Stereo と同じ流れで進める |
-| Bed 構成が曲によって違う | 実例 | 7.1.2 と 7.1 の曲が混ざると、WaveLab ではまとめられない。`beds` で受け取り時に調べ、曲ごとの工程で揃える。揃えられなければ Album Assembler を使う |
-| fps が曲によって違う | 予測 | 受け取り時にアプリで確認し、Mix の担当者に揃えた書き出しを頼む。揃えられなければ Album Assembler を使う |
 | Project の Folder が膨らむ | 予測 | 読み込み時にコピーされていないかを確かめ、`Pre-Master` を参照するよう切り替える。切り替えて保存したあとで、余分なコピーを片付ける |
 | 曲や工程の Folder だけを別の場所へ移す | 予測 | 外にある Pre-Master を `collect` で集めてから移し、移した先で再リンクする |
 | 曲ごとの工程で複数のアプリを使う | 実例 | 曲 Folder の中にアプリ名の Folder を作る。DAW の書き出し先が `~/Downloads` のままになっていないか確認する |

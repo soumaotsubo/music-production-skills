@@ -12,6 +12,8 @@
 | 2mix | `[NN ]ArtistName SongTitle BPMbpm 2mix YYMMDD-RR` | `06 ArtistName SongTitle 126bpm 2mix 250101-01` |
 | Pre-Master | `[NN ]SongTitle pre-master[ 状態] YYMMDD-RR` | `01 SongTitle pre-master 250101-01` |
 | 完成品 | `[NN ]ArtistName - SongTitle 状態 Rate YYMMDD-RR` | `01 ArtistName - SongTitle Mastered 48-24 250101-01` |
+| Album 全体の中間 File | `ArtistName - Album 48-32 YYMMDD-RR` | `ArtistName - Album 48-32 250101-01` |
+| DDP の Folder | `ArtistName - Album DDP YYMMDD-RR` | `ArtistName - Album DDP 250101-01` |
 
 ## 工程
 
@@ -91,8 +93,8 @@ ArtistName/
 |---|---|
 | `Mastered` | 通常版 |
 | `Inst` | Instrumental |
-| `Vo-1` | Main Vocal を 1dB 下げた版 |
-| `Vo+1` | Main Vocal を 1dB 上げた版 |
+| `Vo-1` | Lead Vocal を 1dB 下げた版 |
+| `Vo+1` | Lead Vocal を 1dB 上げた版 |
 
 | Rate | 用途 |
 |---|---|
@@ -100,7 +102,7 @@ ArtistName/
 | `48-24` | 配信 |
 | `44-16` | CD |
 
-Single、Album、Compilation で同じ形を使います。同じ日付で複数の Rate が並ぶので、完成品には必ず Rate を書きます。Dither の有無と BPM は書きません。
+Single、Album、Compilation で同じ形を使います。同じ日付で複数の Rate が並ぶので、完成品には必ず Rate を書きます。Dither の有無と BPM は書きません。DDP の Folder の中の File は、規格で名前が決まっているので改名しません。
 
 1 曲だけの案件では、完成品の Folder を `ArtistName SongTitle Master` とし、中を Rate ごとに分けます。Folder 名には日付を付けず、中身を最新に保ちます。
 

@@ -1,7 +1,7 @@
 {
   "name": "music-production-skills",
-  "description": "音楽制作の File と Folder を整える Skill 集。Dolby Atmos（ADM）を含む制作 Folder の作成と整理、名前の統一、Stem の分類を行う。",
-  "version": "0.1.0",
+  "description": "音楽制作の File と Folder を整える Skill 集。Dolby Atmos（ADM）と Stereo の制作 Folder の作成と整理、Stereo Mastering の手順の案内、名前の統一、Stem の分類を行う。",
+  "version": "0.2.0",
   "author": {
     "name": "Souma Otsubo",
     "url": "https://github.com/soumaotsubo"

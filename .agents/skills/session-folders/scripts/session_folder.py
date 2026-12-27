@@ -84,7 +84,7 @@ def raw_refs(path):
                     pair = re.match(r"\|([^\x00-\x1f|]+?" + AUDIO + ")", text[len(ref):], re.I)
                     if pair:
                         end += len(pair.group().encode(enc))
-                        near = os.path.join(os.path.dirname(path), pair.group(1))
+                        near = os.path.join(os.path.dirname(os.path.abspath(path)), pair.group(1))
                         if not os.path.exists(ref) and os.path.exists(near):
                             ref = near
                     found.append(ref)

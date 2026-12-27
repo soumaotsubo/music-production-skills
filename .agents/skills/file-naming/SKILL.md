@@ -57,4 +57,4 @@ Artist 名と曲名の間にある 60〜200 の数字は、`087` のように 0 
 - `SongB`: Rate が分からないので `48-24` とした
 ```
 
-Project が参照している File や Folder を改名すると、参照が切れる。先にそのことを伝え、制作 Folder なら `adm-session-folders` が使えればそれで動かす。
+Project が参照している File や Folder を改名すると、参照が切れる。先にそのことを伝え、制作 Folder なら `session-folders` が使えればそれで動かす。
