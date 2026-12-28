@@ -8,49 +8,35 @@
 | [file-naming](.agents/skills/file-naming/SKILL.md) | Project、Demo、Pre-Master、Master の名前を規則に合わせる |
 | [stem-sorting](.agents/skills/stem-sorting/SKILL.md) | Stem や Multitrack の名前を統一し、種類別の Folder に分ける |
 
-## セットアップ
+## 使い方
 
-macOS と Python 3.9 以降が必要です。Python は `xcode-select --install` でインストールできます。
-
-インストール方法は次の 2 つです。どちらか一方だけを使ってください。両方でインストールすると同じ Skill が二重に読み込まれます。
-
-### Claude Code
+お使いのエージェントに、次のように依頼してください。
 
 ```text
-/plugin install music-production-skills --marketplace soumaotsubo/music-production-skills
+https://github.com/soumaotsubo/music-production-skills の AGENTS.md を読んで、インストールと使い方を案内して
 ```
 
-Claude Code 2.1.275 より前のバージョンでは、次の 2 つを順に実行します。
+インストールのコマンド、設定、依頼の例は [AGENTS.md](AGENTS.md) にあります。使う前に、下の「機密情報」と「免責」を確認してください。
 
-```text
-/plugin marketplace add soumaotsubo/music-production-skills
-/plugin install music-production-skills@music-production-skills
-```
+## 仕組み
 
-### ほかのエージェント
+File を移動する前に、移動前と移動後の対応表を提示して了承を得ます。移動に失敗すると自動で元の状態に戻り、完了後も元に戻せます。Audio File の内容は変更しません。
 
-Node.js が必要です。
+- [制作 Folder の共通の決まり](.agents/skills/session-folders/references/hierarchy.md)
+- [Dolby Atmos（ADM）の階層と手順](.agents/skills/session-folders/references/adm.md)
+- [Stereo の階層と手順](.agents/skills/session-folders/references/stereo.md)
+- [命名規則](.agents/skills/file-naming/references/naming-rules.md)
 
-```bash
-npx skills add soumaotsubo/music-production-skills -g
-```
+### 制約
 
-1 つだけインストールするときは `-s` に Skill の名前を指定します。
+- macOS でだけ動作します。
+- 移動後の参照先の書き換えに対応するのは、Dolby Atmos Album Assembler の `.da3` だけです。ほかの Project は、アプリで再リンクが必要です。
+- Project File の解析は各社の公開仕様に基づいていないので、アプリの更新で読み取れなくなることがあります。
+- ADM の fps は判定できません。
+- `session-folders` は別のディスクへの移動に対応していません。
+- `stem-sorting` は名前から種類を判断します。最終的には聴いて確認してください。
 
-```bash
-npx skills add soumaotsubo/music-production-skills -g -s session-folders
-```
-
-### 任意の設定
-
-保存先、優先するアプリ、独自の命名規則は `AGENTS.md` や `CLAUDE.md` に記載します。
-
-```markdown
-- 音楽の制作 Folder は `~/Music/Sessions/<年>/` に作る。
-- 全曲をまとめる Atmos の工程では、WaveLab を優先する。
-```
-
-### 機密情報を扱う前に
+### 機密情報
 
 未発表作品の Project には機密情報が含まれることがあります。Skill の使用中、エージェントは次の情報を読み取ります。その内容はエージェントの提供元のサーバーに送信されます。
 
@@ -66,47 +52,6 @@ Skill のスクリプトは Audio の内容を外部へ送信しません。
 
 - 契約しているプランの規約とデータの取り扱いの設定
 - 案件の秘密保持契約が外部サービスへの送信を認めているか
-
-## 使い方
-
-エージェントに次のように依頼します。
-
-- 「Artist の Album、5 曲、Atmos と Stereo で EP の Folder を作って」
-- 「この Mastering の Folder を整理して」
-- 「Stereo の Album を Mastering する手順を教えて」
-- 「この Folder 名を規則に合わせて」
-- 「受け取った Multitrack を種類別に分けて」
-
-File を移動する前に、次の 2 つを済ませてください。
-
-- 大切な制作データの Backup を取る
-- `session-folders` で整理するときは、DAW と Mastering のアプリをすべて閉じる
-
-## 仕組み
-
-File を移動する前に、移動前と移動後の対応表を提示して了承を得ます。移動に失敗すると自動で元の状態に戻り、完了後も元に戻せます。Audio File の内容は変更しません。
-
-- [制作 Folder の共通の決まり](.agents/skills/session-folders/references/hierarchy.md)
-- [Dolby Atmos（ADM）の階層と手順](.agents/skills/session-folders/references/adm.md)
-- [Stereo の階層と手順](.agents/skills/session-folders/references/stereo.md)
-- [命名規則](.agents/skills/file-naming/references/naming-rules.md)
-
-### session-folders が対応する形式
-
-| 形式 | アプリ | 参照する Audio の調査 | 移動後のパスの書き換え |
-|---|---|---|---|
-| `.da3` | Dolby Atmos Album Assembler | できる | できる |
-| `.song`、`.project` | Studio One、Studio Pro | できる | アプリで再リンク |
-| `.rpp` | REAPER | できる | アプリで再リンク |
-| `.mon` | WaveLab | おおよそできる | アプリで再リンク |
-| `.logicx`、`.ptx`、`.als`、`.cpr` など | そのほか | できない | アプリで再リンク |
-
-### 制約
-
-- Project File の解析は各社の公開仕様に基づいていないので、アプリの更新で読み取れなくなることがあります。
-- ADM の fps は判定できません。
-- `session-folders` は別のディスクへの移動に対応していません。
-- `stem-sorting` は名前から種類を判断します。最終的には聴いて確認してください。
 
 ### 免責
 
