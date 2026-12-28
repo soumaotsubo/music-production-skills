@@ -1,6 +1,6 @@
 # このリポジトリについて
 
-音楽制作の File と Folder を整理する Agent Skills。エージェントがユーザーに代わってインストールし、使うための手順をここに置く。概要、制約、機密情報の扱い、免責は `README.md` にある。
+音楽制作の File と Folder を整理する Agent Skills。エージェントがユーザーに代わってインストールし、使うための手順をここに置いています。概要、制約、機密情報の扱い、免責は `README.md` にある。
 
 - Skill の本体は `.agents/skills/<name>/SKILL.md` にある。作業の手順と判断は、使う Skill の `SKILL.md` に従う。
 - `.claude/skills/` は本体への symlink、`.claude-plugin/` は Claude Plugin の定義。
@@ -13,13 +13,13 @@
 
 ## Claude Code
 
-ユーザーに次を入力してもらう。
+ユーザーに次を入力してもらいます。
 
 ```text
 /plugin install music-production-skills --marketplace soumaotsubo/music-production-skills
 ```
 
-Claude Code 2.1.275 より前のバージョンでは、次の 2 つを順に入力してもらう。
+Claude Code 2.1.275 より前のバージョンでは、次の 2 つを順に入力してもらいます。
 
 ```text
 /plugin marketplace add soumaotsubo/music-production-skills
@@ -42,7 +42,7 @@ npx skills add soumaotsubo/music-production-skills -g -s session-folders
 
 # 任意の設定
 
-保存先、優先するアプリ、独自の命名規則は、ユーザーの指示 File（`AGENTS.md` や `CLAUDE.md`）から読む。ユーザーが希望したら、次のように書き足す。このリポジトリの `AGENTS.md` には書かない。
+保存先、優先するアプリ、独自の命名規則は、ユーザーの指示 File（`AGENTS.md` や `CLAUDE.md`）から読みます。ユーザーが希望したら、次のように書き足す。このリポジトリの `AGENTS.md` には書かない。
 
 ```markdown
 - 音楽の制作 Folder は `~/Music/Sessions/<年>/` に作る。
@@ -51,7 +51,7 @@ npx skills add soumaotsubo/music-production-skills -g -s session-folders
 
 # 使い方
 
-ユーザーに使い方を聞かれたら、次の依頼の例を示す。
+ユーザーに使い方を聞かれたら、次の依頼の例を示します。
 
 | 依頼の例 | 使う Skill |
 |---|---|
@@ -61,4 +61,4 @@ npx skills add soumaotsubo/music-production-skills -g -s session-folders
 | 「この Folder 名を規則に合わせて」 | `file-naming` |
 | 「受け取った Multitrack を種類別に分けて」 | `stem-sorting` |
 
-- 対応する Project の形式と、参照する Audio を調べられるかどうかは、`.agents/skills/session-folders/references/hierarchy.md` の「Project 形式ごとの参照」にある。
+- 対応する Project の形式と、参照する Audio を調べられるかどうかは、`.agents/skills/session-folders/references/hierarchy.md` の「Project 形式ごとの参照」に書かれています。
